@@ -3,7 +3,7 @@ import{ FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function Contact() {
   return (
-    <section className="bg-slate-900 py-20 px-6 text-white">
+    <section id="contact" className="bg-slate-950 py-20 px-6 text-white">
         <div className="max-w-4xl mx-auto">
             <p className="text-rose-400 mb-2 text-center">
                 N'hésitez pas à me contacter pour toute question ou projet.

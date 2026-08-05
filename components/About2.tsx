@@ -2,6 +2,7 @@ import{
     SiHtml5, SiCss, SiPython, SiPhp,SiMysql,
     SiJavascript, SiReact, SiNextdotjs,SiNodedotjs, SiTailwindcss, SiGit
 } from "react-icons/si";
+import{FaJava} from "react-icons/fa";
 import{Phone, Mail, MapPin} from "lucide-react";
 
 const techSkills = [
@@ -10,6 +11,7 @@ const techSkills = [
     { name: "JavaScript", icon: SiJavascript,   color: "text-yellow-500"  },
     { name: "Python",     icon: SiPython,       color: "text-green-500"  },
     { name: "PHP",        icon: SiPhp,          color: "text-purple-500"  },
+    { name: "Java",       icon: FaJava,         color: "text-red-500"  },
     { name: "MySQL",      icon: SiMysql,        color: "text-red-500"  },
     { name: "React",      icon: SiReact,        color: "text-cyan-500"  },
     { name: "Next.js",    icon: SiNextdotjs,    color: "dark:text-white text-black"},
@@ -69,13 +71,13 @@ export default function About() {
             <div className="grid md:grid-cols-2 gap-16 items-start">
                 <div>
                     <p className="text-gray-300 mb-12 mt-8 max-w-2xl">
-                    En tant que développeur web passionné et curieux, 
-                    je suis motivé par le défi de créer des expériences numériques utiles et engageantes,
-                    tout en améliorant constamment mes compétences. 
-                    J'accorde une grande importance au travail d'équipe, 
-                    à la créativité et à l'apprentissage continu,
-                    et je suis toujours prêt à relever de nouvelles opportunités qui me permettent 
-                    d'évoluer tant sur le plan personnel que professionnel.
+                    Je suis <span className="text-red-400 font-semibold">Ramatoulaye Daffé</span>, développeuse Backend passionnée par le développement d'applications modernes.
+                    <br/><br/>
+                    Actuellement étudiante en <span className="text-purple-400">Génie Logiciel</span>, j'aime concevoir des solutions fiables, apprendre de nouvelles technologies
+                    et relever des défis techniques.
+                    <br/><br/>
+                    Mon objectif est de contribuer à des projets innovants
+                    tout en développant mes compétences en développement logiciel.
                     </p>
                     <div className="bg-slate-950  border-slate-300 rounded-xl p-6">
                         <h3 className="text-xl font-semibold mb-5 text-transparent bg-gradient-to-r from-red-400 to-violet-500 bg-clip-text">
@@ -124,7 +126,7 @@ export default function About() {
                             return (
                             <div
                                 key={name}
-                                className="flex flex-col items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl py-6 hover:border-violet-500/50 transition-colors"
+                                className="flex flex-col items-center gap-2 bg-slate-950 border border-slate-700 rounded-xl py-6 hover:border-violet-500/50 hover:scale-105 transition-transform duration-300"
                                 >
                                 <Icon size={36} className={color} />
                                 <span className="text-sm text-gray-300">{name}</span>

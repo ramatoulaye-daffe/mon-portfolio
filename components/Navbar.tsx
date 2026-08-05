@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {Home, User, Briefcase, FolderKanban, Mail, Sun, Moon} from "lucide-react";
 import { useTheme } from "next-themes";
@@ -8,7 +8,7 @@ const links = [
     {href: "#accueil", label: "Accueil", icon: Home},
     {href: "#apropos", label: "À propos", icon: User},
     {href: "#services", label: "Services", icon: Briefcase},
-    {href: "#projet", label: "Projets", icon: FolderKanban},
+    {href: "#projets", label: "Projets", icon: FolderKanban},
     {href: "#contact", label: "Contact", icon: Mail},
 ];
 
@@ -16,18 +16,27 @@ export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [lang, setLang] = useState<"FR" | "EN">("FR");
     const [active, setActive] = useState("#accueil");
+    const [mounted, setMounted] = useState(false);
     const { theme, setTheme } = useTheme();
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const toggleTheme = () => {
+        setTheme(theme === "dark" ? "light" : "dark");
+    };
 
     return (
         <nav className="fixed top-0 left-0 w-full z-50 bg-slate-950/80 backdrop-blur-xl border-b border-violet-500/20 shadow-lg shadow-violet-900/20">
             <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
                 <Link
-                    href="#accueil"
-                    className="text-2xl font-extrabold tracking-wide"
-                >
+                href="#accueil"
+                onClick={() => setActive("#accueil")}
+                className="text-2xl font-extrabold tracking-wide"
+            >
                     <span className="text-white">Ramatoulaye</span>{" "}
                     <span className="text-violet-400">Daffé</span>
-                    <span className="text-violet-500"></span>
                 </Link>
 
                 {/*Liens de navigation */}
@@ -75,22 +84,31 @@ export default function Navbar() {
                         </button>
                     </div>
 
-                    {/* Bouton Menu mobile */}
-                   <button
-                        onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                        className="p-2 rounded-full hover:bg-slate-800 transition-colors"
+                    {/* Theme */}
+                    {mounted && (
+                        <button
+                            onClick={toggleTheme}
+                            aria-label="Changer le thème"
+                            className="rounded-full p-2 transition hover:bg-slate-800"
                         >
-                        {theme === "dark" ? (
-                            <Sun size={18} color="text-yellow-400" />
-                        ) : (
-                            <Moon size={18} color="text-white" />
-                        )}
-                    </button>
+                            {theme === "dark" ? (
+                                <Sun
+                                    size={18}
+                                    color="#FACC15"
+                                />
+                            ) : (
+                                <Moon
+                                    size={18}
+                                    color="#ffffff"
+                                />
+                            )}
+                        </button>
+                    )}
                 </div>
                 
                 <button className="md:hidden  hover:text-violet-400 transition-colors"
                     onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Menu"
+                    aria-label="Ouvrir le menu"
                     >
                     {isOpen ? "✕" : "☰"}
                 </button>
