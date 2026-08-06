@@ -1,6 +1,9 @@
+"use client";
+import { useLanguage } from "@/context/languageContext";
 import Image from "next/image";
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <main
       id="accueil"
@@ -9,19 +12,20 @@ export default function Hero() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 items-center gap-12">
         {/* Colonne texte */}
         <div>
-          <p className="text-rose-400 mb-2">Bonjour, je suis</p>
+          <p className="text-rose-400 mb-2">
+             {t.Hero.greeting}
+          </p>
 
           <h1 className="text-6xl font-extrabold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent mb-4">
-            Ramatoulaye Daffé
+             Ramatoulaye Daffé
           </h1>
 
           <h2 className="text-2xl font-semibold text-white mb-4">
-            Développeuse Backend
+             {t.Hero.title}
           </h2>
 
           <p className="text-gray-300 max-w-md mb-8">
-           Création d'applications web modernes 
-           avec un code propre et des solutions innovantes.
+             {t.Hero.subtitle}  
           </p>
 
           <div className="flex flex-wrap gap-4">
@@ -29,14 +33,14 @@ export default function Hero() {
               href="#projets"
               className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-500 to-violet-600 px-6 py-3 font-medium hover:opacity-90 transition-opacity"
             >
-              Voir Mes Projets →
+              {t.Hero.button} →
             </a>
 
             <a
               href="/cv.pdf"
               className="flex items-center gap-2 rounded-lg border border-violet-500 px-6 py-3 font-medium text-violet-300 hover:bg-violet-500/10 transition-colors"
             >
-              Télécharger CV ⬇
+              {t.Hero.downloadCV} ⬇
             </a>
           </div>
         </div>

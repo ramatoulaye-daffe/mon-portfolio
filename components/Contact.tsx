@@ -1,30 +1,31 @@
 "use client";
 import{ FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import { useLanguage } from "@/context/languageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
   return (
     <section id="contact" className="bg-slate-950 py-20 px-6 text-white">
         <div className="max-w-4xl mx-auto">
             <p className="text-rose-400 mb-2 text-center">
-                N'hésitez pas à me contacter pour toute question ou projet.
-                Je suis toujours ouvert à de nouvelles opportunités et collaborations.
+                {t.Contact.description}
             </p>
             <h2 className="text-4xl font-extrabold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent mb-6 text-center">
-                Contactez-moi
+                {t.Contact.title}
             </h2>
             <form className="mt-10 space-y-6">
                 <input
                     type="text"
-                    placeholder="Votre nom"
+                    placeholder={t.Contact.name}
                     className="w-full rounded-lg bg-slate-800 p-4 outline-none"
                 />
                 <input
                     type="email"
-                    placeholder="Votre email"
+                    placeholder={t.Contact.email}
                     className="w-full rounded-lg bg-slate-800 p-4 outline-none"
                 />
                 <textarea
-                    placeholder="Votre message"
+                    placeholder={t.Contact.message}
                     rows={5}
                     className="w-full rounded-lg bg-slate-800 p-4 outline-none"
                 />
@@ -32,7 +33,7 @@ export default function Contact() {
                     type="submit"
                     className="w-full rounded-lg py-3 font-semibold hover:bg-violet-700 transition-colors bg-gradient-to-r from-red-400 to-violet-500"
                 >
-                    Envoyer
+                    {t.Contact.button}
                 </button>
             </form>
         </div>

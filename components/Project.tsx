@@ -1,5 +1,5 @@
 "use client";
-
+import { useLanguage } from "@/context/languageContext";
 import Image from "next/image";
 import { FaGithub } from "react-icons/fa";
 import { ExternalLink } from "lucide-react";
@@ -7,9 +7,6 @@ import { ExternalLink } from "lucide-react";
 const projects = [
     {
         id: 1,
-        title: "Portfolio personnel",
-        description:
-            "Un portfolio moderne développé avec Next.js pour présenter mes compétences et mes projets.",
         image: "/portfolio.png",
         technologies: [
             "Next.js",
@@ -21,24 +18,17 @@ const projects = [
     },
     {
         id: 2,
-        title: "Application de gestion",
-        description:
-            "Application console permettant de gérer des données avec une interface simple et intuitive.",
-        image: "",
+        image: "/project-default.png",
         technologies: [
             "Java",
             "JDBC",
             "MySQL",
-    
         ],
         github: "https://github.com/ramatoulayedaffe0308-cell",
         demo: "http://localhost:3000/",
     },
     {
         id: 3,
-        title: "Green Teranga",
-        description:
-            "Une plateforme e-commerce avec catalogue produits, panier et paiement en ligne.",
         image: "/greenTeranga.png",
         technologies: [
             "WordPress",
@@ -51,19 +41,20 @@ const projects = [
 ];
 
 export default function Projects() {
+    const { t } = useLanguage();
     return (
         <section id="projets" className="bg-slate-900 py-20 px-6 text-white"
         >
             <div className="max-w-7xl mx-auto px-6">
                 <h2 className="text-4xl font-extrabold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent mb-6 text-center">
-                    Mes Projets
+                    {t.Projects.title}
                 </h2>
                 <p className="text-center text-gray-400 mb-12 text-rose-400">
-                    Découvrez quelques projets réalisés avec différentes technologies.
+                    {t.Projects.subtitle}
                 </p>
 
                 <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    {projects.map((project) => (
+                    {projects.map((project, index) => (
                         <div
                             key={project.id}
                             className="
@@ -84,7 +75,7 @@ export default function Projects() {
                             <div className="relative h-52 w-full overflow-hidden">
                                 <Image
                                     src={project.image}
-                                    alt={project.title}
+                                    alt={t.Projects.items[index].title}
                                     fill
                                     className="
                                         object-cover
@@ -98,10 +89,10 @@ export default function Projects() {
                             {/* Contenu */}
                             <div className="p-6">
                                 <h3 className="text-xl font-bold text-white mb-3">
-                                    {project.title}
+                                    {t.Projects.items[index].title}
                                 </h3>
                                 <p className="text-gray-400 text-sm mb-4">
-                                    {project.description}
+                                    {t.Projects.items[index].description}
                                 </p>
 
                                 {/* Technologies */}
@@ -138,7 +129,7 @@ export default function Projects() {
                                         "
                                     >
                                         <FaGithub size={18} />
-                                        GitHub
+                                            {t.Projects.github}
                                     </a>
 
                                     <a
@@ -153,7 +144,7 @@ export default function Projects() {
                                         "
                                     >
                                         <ExternalLink size={18}/>
-                                        Démo
+                                            {t.Projects.demo}
                                     </a>
                                 </div>
                             </div>

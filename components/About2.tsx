@@ -1,3 +1,6 @@
+"use client";
+import { useLanguage } from "@/context/languageContext";
+
 import{
     SiHtml5, SiCss, SiPython, SiPhp,SiMysql,
     SiJavascript, SiReact, SiNextdotjs,SiNodedotjs, SiTailwindcss, SiGit
@@ -60,28 +63,34 @@ const education = [
 ];
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section id="apropos" className="bg-slate-900 text-white py-18 px-6">
         <div className="">
-            <p className="text-rose-400 mb-2 text-center">Apprenez-en plus</p>
+            <p className="text-rose-400 mb-2 text-center">
+               {t.About.subtitle}
+            </p>
             <h2 className="text-4xl font-extrabold bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text text-transparent mb-6 text-center ">
-            À Propos de Moi
+               {t.About.title}
             </h2>
             {/* Colonne gauche */}
             <div className="grid md:grid-cols-2 gap-16 items-start">
                 <div>
                     <p className="text-gray-300 mb-12 mt-8 max-w-2xl">
-                    Je suis <span className="text-red-400 font-semibold">Ramatoulaye Daffé</span>, développeuse Backend passionnée par le développement d'applications modernes.
-                    <br/><br/>
-                    Actuellement étudiante en <span className="text-purple-400">Génie Logiciel</span>, j'aime concevoir des solutions fiables, apprendre de nouvelles technologies
-                    et relever des défis techniques.
-                    <br/><br/>
-                    Mon objectif est de contribuer à des projets innovants
-                    tout en développant mes compétences en développement logiciel.
+                        {t.About.description1}{" "}
+                        <span className="text-red-400 font-semibold">Ramatoulaye Daffé</span>
+                        {t.About.description2}{" "}
+
+                        <br/><br/>
+                        {t.About.description3}{" "}<span className="text-purple-400">{t.About.description4}{" "}</span>{t.About.description5}{" "}
+                    
+                        <br/><br/>
+                        {t.About.description6}{" "}
                     </p>
+
                     <div className="bg-slate-950  border-slate-300 rounded-xl p-6">
                         <h3 className="text-xl font-semibold mb-5 text-transparent bg-gradient-to-r from-red-400 to-violet-500 bg-clip-text">
-                            Coordonnées
+                            {t.About.contact}
                             </h3>
                             <ul className="text-gray-300 space-y-3 mb-8">
                             <li className="flex items-center gap-3">
@@ -100,10 +109,10 @@ export default function About() {
                     </div> 
                     <div>
                         <h3 className="text-xl font-semibold mb-3 mt-8 text-transparent bg-gradient-to-r from-rose-400 to-violet-500 bg-clip-text">
-                        Compétences Personnelles
+                           {t.About.softSkillsTitle}
                         </h3>
                         <div className="flex flex-wrap gap-2 mb-8">
-                            {softSkills.map((skill) => (
+                            {t.About.softSkills.map((skill) => (
                                 <span
                                 key={skill}
                                 className="text-sm px-3 py-1 rounded-full bg-slate-800 text-gray-300"
@@ -140,7 +149,7 @@ export default function About() {
                         Langues
                         </h3>
                         <ul className="text-gray-300 space-y-1">
-                            {languages.map((lang) => (
+                            {t.About.languages.map((lang) => (
                                 <li
                                     key={lang.name}
                                     className="flex justify-between border-b border-slate-800 py-2"
@@ -161,7 +170,7 @@ export default function About() {
                      Expériences
                     </h3>
                     <div className="space-y-6 mb-8">
-                        {experiences.map((exp) => (
+                        {t.About.experiences.map((exp) => (
                             <div
                             key={exp.title}
                             className="border-l-2 border-transparent bg-gradient-to-b from-rose-400 to-violet-500 bg-clip-border pl-4 relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-gradient-to-b before:from-rose-400 before:to-violet-500"
@@ -179,13 +188,13 @@ export default function About() {
                       Formation
                     </h3>
                     <div className="space-y-6">
-                        {education.map((edu) => (
+                        {t.About.education.map((edu) => (
                             <div
-                            key={edu.Diplome}
+                            key={edu.diploma}
                             className="pl-4 relative before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[2px] before:bg-gradient-to-b before:from-rose-400 before:to-violet-500"
                             >
-                            <h4 className="font-semibold">{edu.Diplome}</h4>
-                            <p className="text-sm text-gray-500">{edu.Ecole} · {edu.Annee}</p>
+                            <h4 className="font-semibold">{edu.diploma}</h4>
+                            <p className="text-sm text-gray-500">{edu.school} · {edu.year}</p>
                             </div>
                         ))}
                     </div>

@@ -3,18 +3,26 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {Home, User, Briefcase, FolderKanban, Mail, Sun, Moon} from "lucide-react";
 import { useTheme } from "next-themes";
+import { useLanguage } from "@/context/languageContext";
+import { index } from "@/translation";
+type NavKey = keyof typeof index.FR.Navbar;
 
-const links = [
-    {href: "#accueil", label: "Accueil", icon: Home},
-    {href: "#apropos", label: "À propos", icon: User},
-    {href: "#services", label: "Services", icon: Briefcase},
-    {href: "#projets", label: "Projets", icon: FolderKanban},
-    {href: "#contact", label: "Contact", icon: Mail},
+const links: {
+    href: string;
+    key: NavKey;
+    icon: React.ElementType;
+}[] = [
+    {href: "#accueil", key: "home", icon: Home},
+    {href: "#apropos", key: "about", icon: User},
+    {href: "#services", key: "services", icon: Briefcase},
+    {href: "#projets", key: "projects", icon: FolderKanban},
+    {href: "#contact", key: "contact", icon: Mail},
 ];
+
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [lang, setLang] = useState<"FR" | "EN">("FR");
+    const {lang , setLang, t} = useLanguage();
     const [active, setActive] = useState("#accueil");
     const [mounted, setMounted] = useState(false);
     const { theme, setTheme } = useTheme();
@@ -41,7 +49,7 @@ export default function Navbar() {
 
                 {/*Liens de navigation */}
                 <ul className="hidden md:flex items-center gap-8 text-gray-300 ">
-                    {links.map(({href, label, icon :Icon}) => {
+                    {links.map(({href, key, icon :Icon}) => {
                         const isActive = active === href;
                         return (
                             <li key={href}>
@@ -53,7 +61,8 @@ export default function Navbar() {
                                         }`}
                                     >
                                     <Icon size={18} />
-                                    {label}
+                                    {t.Navbar[key]}
+
                                     {isActive && (
                                         <span className="absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-violet-500" />
                                     )}
@@ -117,17 +126,16 @@ export default function Navbar() {
             {/* Menu mobile */}
             {isOpen &&(
                 <ul className="md:hidden flex flex-col  gap-4 px-6 pb-6 text-gray-300 bg-slate-950">
-                    {links.map((link) => (
-                        <li key={link.href}>
-                            <Link 
-                                href={link.href} 
+                    {links.map(({ href, key }) => (
+                        <li key={href}>
+                            <Link
+                                href={href}
                                 onClick={() => setIsOpen(false)}
-                                className="hover:text-white transition-colors" 
                             >
-                                {link.label}
+                                {t.Navbar[key]}
                             </Link>
                         </li>
-                   ))}
+                    ))}
                 </ul>
             )}
         </nav>

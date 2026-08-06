@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Providers from "./providers";
+import { LanguageProvider } from "@/context/languageContext";
 
 
 export const metadata: Metadata = {
@@ -14,13 +14,12 @@ export default function RootLayout({
 }: {
     children: React.ReactNode;
 }) {
-
     return (
         <html lang="fr">
             <body>
-                <Providers>
+                <LanguageProvider>
                     {children}
-                </Providers>
+                </LanguageProvider>
             </body>
         </html>
     );
