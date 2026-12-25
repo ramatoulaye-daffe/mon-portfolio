@@ -39,13 +39,13 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-[#F8F5F0]/90 dark:bg-[#21191C]/90 backdrop-blur-xl border-b border-[#E8DDD5] dark:border-[#49373C] shadow-lg transition-colors duration-300">
 
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 px-4 sm:px-6 py-4">
 
         {/* Logo */}
         <Link
           href="#accueil"
           onClick={() => setActive("#accueil")}
-          className="text-2xl font-extrabold tracking-wide"
+          className="text-lg sm:text-2xl font-extrabold tracking-wide whitespace-nowrap"
         >
           <span className="text-[#282326] dark:text-[#F8F5F0]">
             Ramatoulaye
@@ -83,32 +83,23 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Langue et thème */}
-        <div className="hidden md:flex items-center gap-3">
-
+        {/* Langue, thème et menu */}
+        <div className="flex items-center gap-1 sm:gap-3">
           {/* Langue */}
-          <div className="flex items-center bg-[#E8DDD5] dark:bg-[#302428] rounded-full p-1 text-sm">
-            <button
-              onClick={() => setLang("EN")}
-              className={`px-3 py-1 rounded-full transition-colors ${
-                lang === "EN"
-                  ? "bg-[#641E2B] text-white"
-                  : "text-[#655B5D] dark:text-[#C8B9BC] hover:text-[#641E2B] dark:hover:text-white"
-              }`}
-            >
-              EN
-            </button>
-
-            <button
-              onClick={() => setLang("FR")}
-              className={`px-3 py-1 rounded-full transition-colors ${
-                lang === "FR"
-                  ? "bg-[#641E2B] text-white"
-                  : "text-[#655B5D] dark:text-[#C8B9BC] hover:text-[#641E2B] dark:hover:text-white"
-              }`}
-            >
-              FR
-            </button>
+          <div className="flex items-center bg-[#E8DDD5] dark:bg-[#302428] rounded-full p-1 text-xs sm:text-sm">
+            {(["EN", "FR"] as const).map((code) => (
+              <button
+                key={code}
+                onClick={() => setLang(code)}
+                className={`px-2 sm:px-3 py-1 rounded-full transition-colors ${
+                  lang === code
+                    ? "bg-[#641E2B] text-white"
+                    : "text-[#655B5D] dark:text-[#C8B9BC] hover:text-[#641E2B] dark:hover:text-white"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
           </div>
 
           {/* Thème */}
@@ -116,25 +107,23 @@ export default function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label="Changer le thème"
-              className="rounded-full p-2 text-[#641E2B] dark:text-[#F8F5F0] hover:bg-[#E8DDD5] dark:hover:bg-[#49373C] transition-colors"
+              className="rounded-full p-1.5 sm:p-2 text-[#641E2B] dark:text-[#F8F5F0] hover:bg-[#E8DDD5] dark:hover:bg-[#49373C] transition-colors"
             >
-              {theme === "dark" ? (
-                <Sun size={18} />
-              ) : (
-                <Moon size={18} />
-              )}
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
           )}
+
+          {/* Menu mobile */}
+          <button
+            className="md:hidden p-1 text-[#641E2B] dark:text-[#F8F5F0]"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Ouvrir le menu"
+            aria-expanded={isOpen}
+          >
+            {isOpen ? "✕" : "☰"}
+          </button>
         </div>
 
-        {/* Menu mobile */}
-        <button
-          className="md:hidden text-[#641E2B] dark:text-[#F8F5F0] hover:text-[#8B2635] transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Ouvrir le menu"
-        >
-          {isOpen ? "✕" : "☰"}
-        </button>
       </div>
 
       {/* Navigation mobile */}
