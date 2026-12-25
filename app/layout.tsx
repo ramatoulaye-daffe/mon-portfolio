@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { LanguageProvider } from "@/context/languageContext";
-
+import Providers from "./providers";
 
 export const metadata: Metadata = {
-    title: "Ramatoulaye Daffé",
-    description: "Portfolio",
+  title: "Ramatoulaye Daffé",
+  description: "Portfolio",
 };
 
-
 export default function RootLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+
+  children: React.ReactNode;
+
 }) {
-    return (
-        <html lang="fr">
-            <body>
-                <LanguageProvider>
-                    {children}
-                </LanguageProvider>
-            </body>
-        </html>
-    );
+    
+  return (
+    <html lang="fr" suppressHydrationWarning>
+      <body>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
+    </html>
+  );
 }
